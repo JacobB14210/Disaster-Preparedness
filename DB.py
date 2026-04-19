@@ -28,6 +28,7 @@ def createTable():
                     )
                     """)
     
+    conn.commit()
     print("Created households table")
     
 def insertRecord(data):
@@ -53,4 +54,18 @@ def insertRecord(data):
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """, data)
     
+    
+    showTable()
+    
+    conn.commit()
     print("Added New Record")
+    
+def showTable():
+    cursor.eqecute("SELECT * FROM households")
+    
+    rows = cursor.fetchall()
+    for row in rows:
+        print(row)
+        
+    conn.commit
+    print("Displayed table")

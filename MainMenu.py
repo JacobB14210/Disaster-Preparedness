@@ -27,11 +27,10 @@ def showMenu():
             case "4":
                 print("4")
             case "5":
+                print("Exiting Application")
                 return
             case _:
                 print("Invalid selection")
-                
-    print("Exiting Application")
                 
     
 if __name__ == "__main__":

@@ -19,12 +19,15 @@ def showMenu():
 
         match menuChoice:
             case "1":
+                # TODO: Implement View Record
                 print("1")
             case "2":
-                print("2")
+                addNewRecord()
             case "3":
+                # TODO: Implement Import CSV
                 print("3")
             case "4":
+                # TODO: Implement Export CSV
                 print("4")
             case "5":
                 print("Exiting Application")

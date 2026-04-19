@@ -29,3 +29,28 @@ def createTable():
                     """)
     
     print("Created households table")
+    
+def insertRecord(data):
+    cursor.execute("""
+                    INSERT INTO households (
+                        adults,
+                        children,
+                        pets,
+                        dogs,
+                        medication,
+                        refrigeration,
+                        special_needs,
+                        propane,
+                        gas_connection,
+                        address,
+                        phone,
+                        email,
+                        medical_training,
+                        neighbors,
+                        neighbors_key,
+                        newsletter,
+                        use_contact
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, data)
+    
+    print("Added New Record")

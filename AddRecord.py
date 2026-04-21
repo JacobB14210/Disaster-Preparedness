@@ -47,12 +47,25 @@ QUESTIONS = {
 
 
 def checkFormat(type, answer):
+    """Checks if the format of the user's answer is correct
+
+    Args:
+        type (String): Type of answer required
+        answer (String/int): _description_
+
+    Returns:
+        Boolean: If format is correct based on type of answer required
+    """
+    
+    # If answer type is int
     if type == "int":
         return answer.isdigit()
 
+    # If answer type is yes or no
     elif type == "boolean":
         return answer.lower() in ["yes", "y", "no", "n"]
 
+    # If answer is only required and is not needed to answered in a certain way
     elif type == "required":
         return len(answer.strip()) > 0  # required text
     else:
@@ -60,6 +73,8 @@ def checkFormat(type, answer):
         
 
 def addNewRecord():
+    """Iterates through all the questions and stores the answers to insert into SQL Database
+    """
     answers = {}
 
     # Required
@@ -70,8 +85,8 @@ def addNewRecord():
             answer = input(q["question"] + "\n")
             correct = checkFormat(q["type"], answer)
 
-        # assign AFTER validation
-        if q["id"] in ["adults", "children"]:
+        # Cast type to int if needed
+        if q["type"] == "int":
             answers[q["id"]] = int(answer)
         else:
             answers[q["id"]] = answer
@@ -87,7 +102,11 @@ def addNewRecord():
                     followAnswer = input(follow["question"] + "\n")
                     correct = checkFormat(follow["type"], followAnswer)
 
-                answers[follow["id"]] = followAnswer
+                # Cast type to int if needed
+                if q["type"] == "int":
+                    answers[q["id"]] = int(answer)
+                else:
+                    answers[q["id"]] = answer
             else:
                 answers[q["follow-up"]["id"]] = ""
 
@@ -104,7 +123,11 @@ def addNewRecord():
 
             correct = checkFormat(o["type"], answer)
 
-        answers[o["id"]] = answer
+        # Cast type to int if needed
+        if q["type"] == "int":
+            answers[q["id"]] = int(answer)
+        else:
+            answers[q["id"]] = answer
 
     # Convert dict to tuple
     data = (

@@ -1,57 +1,62 @@
 from DB import insertRecord
 
-# TODO: Add type to each question?
+# ID for each question
+# Type of response it needs
+# Question text
 QUESTIONS = {
     "required": [
-        {"id": "adults", "question": "How many adults are in the household?"},
-        {"id": "children", "question": "How many children are in the household?"},
+        {"id": "adults", "type": "int", "question": "How many adults are in the household?"},
+        {"id": "children", "type": "int", "question": "How many children are in the household?"},
         {
             "id": "pets",
+            "type": "boolean",
             "question": "Are there any pets?",
             "follow-up": {
                 "id": "dogs",
+                "type": "boolean",
                 "question": "Are there any dogs?"
             }
         },
         {
             "id": "medication",
+            "type": "boolean",
             "question": "Is there anyone in the household taking critical medication?",
+            
             "follow-up": {
                 "id": "refrigeration",
+                "type": "boolean",
                 "question": "Does it require refrigeration?"
             }
         },
-        {"id": "special_needs", "question": "Any special needs requiring evacuation assistance?"},
-        {"id": "propane", "question": "Large propane tank (bigger than one for a grill?)"},
-        {"id": "gas_connection", "question": "Natural gas connection?"},
-        {"id": "address", "question": "What is the address?"}
+        {"id": "special_needs", "type": "boolean", "question": "Any special needs requiring evacuation assistance?"},
+        {"id": "propane", "type": "boolean", "question": "Large propane tank (bigger than one for a grill?)"},
+        {"id": "gas_connection", "type": "boolean", "question": "Natural gas connection?"},
+        {"id": "address", "type": "required", "question": "What is the address?"}
     ],
     
     "optional": [
-        {"id": "phone", "question": "Phone number?"},
-        {"id": "email", "question": "Email?"},
-        {"id": "medical_training", "question": "Does anyone have medical training?"},
-        {"id": "neighbors", "question": "Does anyone in the household know the neighbors?"},
-        {"id": "neighbors_key", "question": "Does anyone in the household have a neighbor's key?"},
-        {"id": "newsletter", "question": "Want CERT newsletter?"},
-        {"id": "use_contact", "question": "Allow contact use for non disaster related topics?"}
+        {"id": "phone", "type": "other", "question": "Phone number?"},
+        {"id": "email", "type": "other", "question": "Email?"},
+        {"id": "medical_training", "type": "boolean", "question": "Does anyone have medical training?"},
+        {"id": "neighbors", "type": "boolean", "question": "Does anyone in the household know the neighbors?"},
+        {"id": "neighbors_key", "type": "boolean", "question": "Does anyone in the household have a neighbor's key?"},
+        {"id": "newsletter", "type": "boolean", "question": "Want CERT newsletter?"},
+        {"id": "use_contact", "type": "boolean", "question": "Allow contact use for non disaster related topics?"}
     ]
 }
 
 
-def checkFormat(id, answer):
-    if id in ["adults", "children"]:
+def checkFormat(type, answer):
+    if type == "int":
         return answer.isdigit()
 
-    elif id in ["pets", "medication", "special_needs", "propane", "gas_connection"]:
+    elif type == "boolean":
         return answer.lower() in ["yes", "y", "no", "n"]
 
-    # TODO: Do I need this?
-    elif id == "address":
+    elif type == "required":
         return len(answer.strip()) > 0  # required text
-
     else:
-        return True 
+        return True
         
 
 def addNewRecord():
@@ -63,7 +68,7 @@ def addNewRecord():
         
         while not correct:
             answer = input(q["question"] + "\n")
-            correct = checkFormat(q["id"], answer)
+            correct = checkFormat(q["type"], answer)
 
         # assign AFTER validation
         if q["id"] in ["adults", "children"]:
@@ -72,18 +77,19 @@ def addNewRecord():
             answers[q["id"]] = answer
 
         # Follow-up
-    if "follow-up" in q:
-        if answer.lower() in ["yes", "y"]:
-            follow = q["follow-up"]
+        if "follow-up" in q:
+            if answer.lower() in ["yes", "y"]:
+                follow = q["follow-up"]
 
-            correct = False
-            while not correct:
-                followAnswer = input(follow["question"] + "\n")
-                correct = checkFormat(follow["id"], followAnswer)
+                correct = False
+                
+                while not correct:
+                    followAnswer = input(follow["question"] + "\n")
+                    correct = checkFormat(follow["type"], followAnswer)
 
-            answers[follow["id"]] = followAnswer
-        else:
-            answers[q["follow-up"]["id"]] = ""
+                answers[follow["id"]] = followAnswer
+            else:
+                answers[q["follow-up"]["id"]] = ""
 
     # Optional
     for o in QUESTIONS["optional"]:
@@ -96,7 +102,7 @@ def addNewRecord():
                 answers[o["id"]] = ""
                 break  # allow skipping optional
 
-            correct = checkFormat(o["id"], answer)
+            correct = checkFormat(o["type"], answer)
 
         answers[o["id"]] = answer
 

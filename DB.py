@@ -6,7 +6,7 @@ cursor = conn.cursor()
 
 def createTable():
     cursor.execute("""
-                    CREATE TABLE IF NOT ExISTS households (
+                    CREATE TABLE IF NOT EXISTS households (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         adults INTEGER,
                         children INTEGER,
@@ -30,7 +30,20 @@ def createTable():
     
     conn.commit()
     print("Created households table")
+
+
+def getAddressList():
+    cursor.execute("SELECT id, address FROM households")
+    rows = cursor.fetchall()
     
+    return rows
+    
+
+#TODO: Complete for ViewRecords
+def getRecordForID(id):
+    cursor.execute()
+
+
 def insertRecord(data):
     cursor.execute("""
                     INSERT INTO households (
@@ -53,15 +66,13 @@ def insertRecord(data):
                         use_contact
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """, data)
-    
-    
-    showTable()
-    
+        
     conn.commit()
     print("Added New Record")
-    
+
+
 def showTable():
-    cursor.eqecute("SELECT * FROM households")
+    cursor.execute("SELECT * FROM households")
     
     rows = cursor.fetchall()
     for row in rows:

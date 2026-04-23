@@ -40,7 +40,6 @@ def getAddressList():
     return rows
     
 
-#TODO: Complete for ViewRecords
 def getRecordForID(id):
     cursor.execute(f"SELECT * FROM households WHERE id = {id}")
     row = cursor.fetchone()

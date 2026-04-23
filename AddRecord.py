@@ -77,7 +77,9 @@ def checkFormat(type, answer, optional):
         
 
 def addNewRecord(edit, id):
-    """Iterates through all the questions and stores the answers to insert into SQL Database
+    """Iterates through all the questions and stores the answers
+        to insert into SQL Databas or edits record
+        if new information is added
     """
 
     if edit:

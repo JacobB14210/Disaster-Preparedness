@@ -20,7 +20,6 @@ def showMenu():
         
         match menuChoice:
             case "1":
-                # TODO: Implement View Record
                 showRecordsTable()
             case "2":
                 addNewRecord(False, None)

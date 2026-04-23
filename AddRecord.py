@@ -51,7 +51,8 @@ def checkFormat(type, answer, optional):
 
     Args:
         type (String): Type of answer required
-        answer (String/int): _description_
+        answer (String/int): Answer to current question
+        optional (Boolean): If question is optional
 
     Returns:
         Boolean: If format is correct based on type of answer required

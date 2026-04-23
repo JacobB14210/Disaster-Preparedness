@@ -16,13 +16,14 @@ def showMenu():
         print("5. Quit")
         
         menuChoice = input("Select a number for menu option: ")
-
+        print("")
+        
         match menuChoice:
             case "1":
                 # TODO: Implement View Record
                 showRecordsTable()
             case "2":
-                addNewRecord()
+                addNewRecord(False, None)
             case "3":
                 # TODO: Implement Import CSV
                 print("3")

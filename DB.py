@@ -1,6 +1,7 @@
 import sqlite3
 
 conn = sqlite3.connect("households.db")
+conn.row_factory = sqlite3.Row
 cursor = conn.cursor()
 
 
@@ -29,7 +30,7 @@ def createTable():
                     """)
     
     conn.commit()
-    print("Created households table")
+    print("Created households table\n")
 
 
 def getAddressList():
@@ -41,7 +42,10 @@ def getAddressList():
 
 #TODO: Complete for ViewRecords
 def getRecordForID(id):
-    cursor.execute()
+    cursor.execute(f"SELECT * FROM households WHERE id = {id}")
+    row = cursor.fetchone()
+    
+    return dict(row) if row else None
 
 
 def insertRecord(data):
@@ -68,15 +72,44 @@ def insertRecord(data):
                     """, data)
         
     conn.commit()
-    print("Added New Record")
+    print("Added New Record\n")
+
+
+def updateRecord(id, data):
+    cursor.execute(f"""
+                   UPDATE households
+                   SET
+                        adults = ?,
+                        children = ?,
+                        pets = ?,
+                        dogs = ?,
+                        medication = ?,
+                        refrigeration = ?,
+                        special_needs = ?,
+                        propane = ?,
+                        gas_connection = ?,
+                        address = ?,
+                        phone = ?,
+                        email = ?,
+                        medical_training = ?,
+                        neighbors = ?,
+                        neighbors_key = ?,
+                        newsletter = ?,
+                        use_contact = ?
+                    WHERE id = {id}
+                   """, (data))
+    
+    conn.commit()
+    print(f"Upated record with id: {id}\n")
 
 
 def showTable():
     cursor.execute("SELECT * FROM households")
     
     rows = cursor.fetchall()
+    
     for row in rows:
-        print(row)
+        print(dict(row))
         
-    conn.commit
-    print("Displayed table")
+    conn.commit()
+    print("Displayed table\n")

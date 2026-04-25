@@ -26,11 +26,11 @@ def showRecordsTable():
     rows = getAddressList()
 
     for row in rows:
-        print(f"{row[0]}. {row[1]}")
+        print(f"{row["id"]}. {row["address"]}")
         
     # Get selected record based on ID
     print("Press enter to return to main menu")
-    selection = input("Select address for it record: ")
+    selection = input("Select address for it's record: ")
     print("")
     
     if selection == None:
@@ -40,7 +40,7 @@ def showRecordsTable():
     
     displayRecord(record)
     
-    edit = input("Do you want to edit selected Records? (Y/N): ")
+    edit = input("Do you want to edit selected record? (Y/N): ")
     
     if edit.lower() == "y":
         addNewRecord(True, record["id"])

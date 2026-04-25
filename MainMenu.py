@@ -1,7 +1,7 @@
 from DB import createTable
 from ViewRecords import showRecordsTable
 from AddRecord import addNewRecord
-from ImportExportCSV import CSVImport, CSVExport
+from ImportExportCSV import importCSV, exportCSV
 
 
 def showMenu():
@@ -25,10 +25,10 @@ def showMenu():
                 addNewRecord(False, None)
             case "3":
                 # TODO: Implement Import CSV
-                print("3")
+                importCSV()
             case "4":
                 # TODO: Implement Export CSV
-                print("4")
+                exportCSV()
             case "5":
                 print("Exiting Application")
                 return

@@ -38,7 +38,7 @@ def getAddressList():
     rows = cursor.fetchall()
     
     return rows
-    
+
 
 def getRecordForID(id):
     cursor.execute(f"SELECT * FROM households WHERE id = {id}")
@@ -102,13 +102,10 @@ def updateRecord(id, data):
     print(f"Upated record with id: {id}\n")
 
 
-def showTable():
+def getAllRows():
     cursor.execute("SELECT * FROM households")
     
     rows = cursor.fetchall()
     
-    for row in rows:
-        print(dict(row))
-        
-    conn.commit()
-    print("Displayed table\n")
+    print("Returned all rows\n")
+    return rows

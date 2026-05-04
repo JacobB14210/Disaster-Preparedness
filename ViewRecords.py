@@ -33,7 +33,7 @@ def showRecordsTable():
     selection = input("Select address for it's record: ")
     print("")
     
-    if selection == None:
+    if selection == "":
         return
     
     record = getRecordForID(selection)

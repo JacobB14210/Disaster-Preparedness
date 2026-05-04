@@ -24,10 +24,8 @@ def showMenu():
             case "2":
                 addNewRecord(False, None)
             case "3":
-                # TODO: Implement Import CSV
                 importCSV()
             case "4":
-                # TODO: Implement Export CSV
                 exportCSV()
             case "5":
                 print("Exiting Application")
